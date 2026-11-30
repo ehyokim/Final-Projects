@@ -1,0 +1,208 @@
+% =====================================================================
+% Inria 2024 charter template (theme InriaChile), DIN A0 portrait.
+% =====================================================================
+\documentclass[final,svgnames,english]{beamer}
+\usepackage[english]{babel}
+
+% beamerposter takes custom width/height in centimetres: 24 x 36 in = 60.96 x 91.44 cm.
+% `scale` sets the overall text size; 1.1 fills the 24 x 36 in page with the
+% current content. Lower it if your content overflows the bottom.
+\usepackage[size=custom,width=60.96,height=91.44,scale=1.2]{beamerposter}
+\usetheme{InriaPoster}
+
+\usepackage{amsmath,amsthm, amssymb, latexsym}
+\usepackage{mathspec}
+% Fonts are loaded by file name so XeTeX finds the copies bundled with
+% TeX Live (packages `inriafonts' and `fira'); no system install needed.
+\defaultfontfeatures[InriaSans]{
+  Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic}
+\defaultfontfeatures[FiraMono]{
+  Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique}
+\setmainfont{InriaSans}[Scale=MatchLowercase, Kerning=Uppercase]
+\setsansfont{InriaSans}[Scale=MatchLowercase, Kerning=Uppercase]
+% Fira Code is not in TeX Live; Fira Mono is the same design minus ligatures.
+\setmonofont{FiraMono}[Scale=0.74, Kerning=Uppercase]
+%\setmathfont(Digits,Latin,Greek,Symbols)[Scale=MatchLowercase]{Inria Serif}
+\setmathrm[Scale=MatchLowercase]{InriaSans}
+%\usepackage{mathastext}
+
+% \boldmath %math en gras
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{qrcode}
+\usepackage{adjustbox}
+\usepackage{xspace}
+\usepackage{nicefrac}
+\usepackage{multiobjective}
+\usepackage{fontawesome7}
+\usepackage{minted}
+\urlstyle{tt}
+\usepackage{setspace}
+
+\usepackage{tikz}
+\usetikzlibrary{calc, backgrounds, arrows, shapes}
+\usepackage{smartdiagram}
+\usepackage{lipsum}
+
+\usepackage[backend=biber, bibstyle=apa, autocite=superscript, defernumbers=true, citestyle=numeric]{biblatex}
+\usepackage{csquotes}
+
+\makeatletter
+\RequireBibliographyStyle{numeric}
+%\DeclareFieldFormat{labelnumberwidth}{\mkbibbrackets{#1}}
+\DeclareFieldFormat{labelnumberwidth}{#1.}
+\makeatother
+
+\DeclareFieldFormat{hal}{%
+  \mkbibacro{hal}\addcolon\space
+  \ifhyperref
+  {\href{https://hal.archives-ouvertes.fr/#1}{\nolinkurl{#1}}}
+{\nolinkurl{#1}}}
+
+\DeclareFieldAlias{eprint:hal}{hal}
+\DeclareFieldAlias{eprint:HAL}{eprint:hal}
+
+\renewbibmacro*{eprint}{%
+  \printfield{hal}%
+  \newunit\newblock
+  \iffieldundef{eprinttype}
+  {\printfield{eprint}}
+{\printfield[eprint:\strfield{eprinttype}]{eprint}}}
+
+\DeclareFieldFormat{url}{%
+  \mkbibacro{doi}\addcolon\space
+  \ifhyperref
+  {\href{https://doi.org/#1}{\nolinkurl{#1}}}
+{\nolinkurl{#1}}}
+
+\DeclareFieldFormat{url}{url\addcolon\space\url{#1}}
+
+\renewbibmacro*{url+urldate}{%
+  \ifthenelse{\iffieldundef{url}\OR\NOT\iffieldundef{doi}}
+  {}
+  {\iffieldundef{urlyear}
+    {}
+    {%\bibstring{retrieved}%
+      \setunit{\addspace}%
+      %\printurldate
+      %\setunit{\urldatecomma}%
+      %\bibstring{from}%
+      %\setunit{\addspace}
+    }%
+\iffieldundef{url}{}{\printfield{url}\renewcommand*{\finentrypunct}{\relax}}}}
+
+% Update this with your own information
+% DO NOT change the "this-paper" key.
+% No `overwrite': rewriting self.bib on every run makes editors that watch
+% .bib files (VS Code LaTeX Workshop) start a second, competing build.
+% Delete self.bib after editing this entry so it gets regenerated.
+\begin{filecontents*}[noheader]{self.bib}
+  @inproceedings{this-paper,
+    title       = {An Amazing Poster Inspired on the Inria Charter},
+    author      = {One Author and Another Author},
+    booktitle   = {19th {I}nternational {C}onference on {A}mazing {P}osters},
+    publisher   = {International Poster Association},
+    editor      = {Editor One and Another Editor and Thrid Editor},
+    address     = {Las Condes, Chile},
+    year        = {2032},
+    doi         = {xx.xxx/xxx-x-xxx-xxxx-x_x},
+    hal         = {hal-xyz},
+    eprinttype  = {hal},
+  }
+\end{filecontents*}
+\addbibresource{self.bib} % Bibliography file
+\addbibresource{references.bib}
+
+% Avoid that our paper shows up in bibliography
+\DeclareBibliographyCategory{thispapercat}
+\addtocategory{thispapercat}{this-paper}
+\AtBeginBibliography{\onehalfspacing}
+
+
+
+
+% ---------------------------------------------------------------------
+% Highlight boxes. Not specific of the Inria charter but nice to have
+% ---------------------------------------------------------------------
+\newtcolorbox{callout}{%
+  enhanced, sharp corners, colback=inria-2024-rouge!11, width=\linewidth,
+  colframe=inria-2024-rouge, boxrule=0pt, leftrule=7.4pt,
+  left=11pt, right=5pt, top=9pt, bottom=9pt,
+before skip=11pt, after skip=5pt}
+
+\newtcolorbox{takeaway}{%
+  enhanced, sharp corners, colback=inria-2024-vert-tendre!11, width=\linewidth,
+  colframe=inria-2024-vert-tendre, boxrule=0pt, leftrule=7.4pt,
+  left=11pt, right=5pt, top=9pt, bottom=9pt,
+before skip=11pt, after skip=5pt}
+
+\newtcolorbox{inform}{%
+  enhanced, sharp corners, colback=inria-2024-gris-bleu!11, width=\linewidth,
+  colframe=inria-2024-gris-bleu, boxrule=0pt, leftrule=7.4pt,
+  left=11pt, right=5pt, top=9pt, bottom=9pt,
+before skip=11pt, after skip=5pt}
+
+% block for the main findings of the paper
+\newtcolorbox{findingblock}[2]{%
+  enhanced, sharp corners, colback=inria-2024-#2!1, width=\linewidth,
+  colframe=inria-2024-#2, boxrule=0.47pt, leftrule=7.4pt,title={#1}, detach title,
+  before upper={\textbf{\tcbtitle}\ },
+  coltitle=inria-2024-#2,
+  left=11pt, right=5pt, top=9pt, bottom=9pt,
+before skip=5pt, after skip=5pt}
+
+\title{Gradient Descent Aligns Weight Matrices for Deep Linear Networks}
+\author{Edward Kim}
+\institute[]{UCS EE 546 Final Project Poster}
+
+\begin{document}
+\begin{frame}[fragile,t]{}
+  \vspace{-2em}
+  \begin{columns}[T]
+    % Forcing left margin
+    \begin{column}{0.01\linewidth}
+    \end{column}
+
+    % Content
+    \begin{column}{0.98\linewidth}
+      % Main content
+      \begin{columns}[T]
+        \begin{column}{.485\linewidth}
+          \begin{inriastartblock}{Implicit Regularization}
+            \begin{itemize}
+              \item \TeX and \LaTeX\ are to  computer scientists what Latin was to ancient scholars.
+              \item This is true even in the era of AI.
+              \item Can a poster be automated?
+              \item This raises the question: \textbf{what is the meaning of life without posters?}
+            \end{itemize}
+        \end{inriastartblock}
+        \begin{inriablock}{Setup and Assumptions}
+            \begin{itemize}
+              \item This is a poster template based on beamer.
+              \item We have tried to capture the Inria charter with minimal variations.
+              \item Also a starting point: please help and contribute.
+            \end{itemize}
+          \end{inriablock}
+        \end{column}
+
+        % Column 2
+        \begin{column}{.485\linewidth}
+          \begin{plainblock}{\small References}
+            %%\renewcommand*{\bibfont}{\footnotesize}
+            \setlength{\bibitemsep}{0.29em}
+            \nocite{ji2018gradient} % list in References even if not cited in the text
+            \printbibliography[notcategory=thispapercat]
+          \end{plainblock}
+        \end{column}
+      \end{columns}
+    \end{column}
+
+    % right margin
+    \begin{column}{0.01\linewidth}
+    \end{column}
+  \end{columns}
+\end{frame}
+\end{document}
