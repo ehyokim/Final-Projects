@@ -3,7 +3,7 @@
 # pre-extracted arm64 biber instead (created with:
 #   lipo -thin arm64 -output ~/.local/bin/biber-arm64 \
 #     /usr/local/texlive/2026/bin/universal-darwin/biber )
-$biber = "$ENV{HOME}/.local/bin/biber-arm64 %O %S";
+$biber = "$ENV{HOME}/.local/bin/biber-arm64 %O %S" if -x "$ENV{HOME}/.local/bin/biber-arm64";
 $pdf_mode = 5;   # xelatex
 
 # minted v3's latexminted needs to know the output directory; set it

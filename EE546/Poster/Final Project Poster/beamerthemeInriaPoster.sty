@@ -225,6 +225,18 @@ color(100bp)=(inria-rouge)}
 \setbeamertemplate{itemize item}{\raisebox{0.12ex}{\bf >}\hskip0.1em}
 \setbeamertemplate{itemize subitem}{\raisebox{0.12ex}{$\rcurvearrowse$}\hskip0.1em}
 
+% vertical spacing between list items (applies to itemize/enumerate in every block).
+% Beamer resets \itemsep from \@listI/\@listii/\@listiii at the start of each list,
+% so the spacing is set there. Adjust \inriaitemsep to taste.
+\newlength{\inriaitemsep}
+\setlength{\inriaitemsep}{0.6em}
+\makeatletter
+\def\@listI{\leftmargin\leftmargini \topsep 0.4em \parsep\z@ \itemsep\inriaitemsep}
+\let\@listi\@listI
+\def\@listii{\leftmargin\leftmarginii \topsep 0.3em \parsep\z@ \itemsep0.5\inriaitemsep}
+\def\@listiii{\leftmargin\leftmarginiii \topsep 0.3em \parsep\z@ \itemsep0.5\inriaitemsep}
+\makeatother
+
 % equal font sizes for all levels
 \setbeamerfont{itemize/enumerate body}{size=\normalsize}
 \setbeamerfont{itemize/enumerate subbody}{size=\normalsize}
