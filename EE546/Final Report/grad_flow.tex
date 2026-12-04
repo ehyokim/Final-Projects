@@ -1,0 +1,16 @@
+\section{The Gradient Flow Case}
+We begin with the gradient flow case, as it turns out much of the analysis is simpler in this regime than the gradient descent case.
+Additionally, it serves a good stepping point as all of the results we show here can be ported over to the gradient descent analysis albeit 
+with additional assumptions. Recall that in gradient flow, the weight matrices evolve according to the following ODE: 
+\[
+    \frac{dW(t)}{dt} = - \nabla\mathcal{R}(W(t))
+\]
+We first assume an unbounded, strictly decreasing, and contiuously differentiable loss function $\ell$:
+\begin{assumption} \label{assump:one}
+    Let $\ell' < 0$ continuous on $\mathbb{R}$ and $\lim_{x \rightarrow \infty} \ell(x) = 0$, $\lim_{x \rightarrow -\infty} \ell(x) = \infty$.
+\end{assumption}
+Both $\lossexp,\losslog$ satisfy Assumption \ref{assump:one}. Additionally, we need another assumption on the initial risk $\mathcal{R}(W(0))$:
+\begin{assumption}
+    Let $W(0)$ be such that $\nabla\mathcal{R}(W(0)) \neq 0$. Furthermore, the initial risk is bounded by the risk induced by the trivial predictor $u=0$: 
+    $\mathcal{R}(W(0)) \leq \mathcal{R}(0)$.
+\end{assumption}

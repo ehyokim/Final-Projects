@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+
+\usepackage[english]{babel}
+
+% 1-inch margins on letter paper (the reference PDF's text block is 6.5in wide)
+\usepackage[letterpaper,margin=1in]{geometry}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+% Number equations by section: (1.1), (1.2), ...
+\numberwithin{equation}{section}
+
+% Theorem environments numbered by section: Lemma 1.1, Theorem 2.3, ...
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}{Assumption}
+
+% Optional: the reference uses MnSymbol for math symbols and bbold for \mathbb
+% \usepackage{MnSymbol}
+% \usepackage{bbold}
+
+\newcommand{\nth}[1]{#1^{\text{th}}}
+\newcommand{\wprod}{w_{\mathrm{prod}}}
+\newcommand{\lossexp}{\ell_{\mathrm{exp}}}
+\newcommand{\losslog}{\ell_{\mathrm{log}}}
+
+
+\title{Gradient Descent Aligns the Layers of Deep Linear Networks}
+\author{Edward Kim \\ \small EE 546 Fall 2026 Final Project}
+\date{\today}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+    We detail a form of implicit regularization observed on linear networks called \emph{weight matrix alignment} \cite{ji2018gradient}. Namely, provided certain assumptions, 
+    gradient descent is shown to exhibit the following asymptotic behavior: (1) the risk vanishes as $t \rightarrow \infty$; (2) the right and left singular vectors of weight matrices from consecutive layers align in direction
+    $|\langle v_{i+1}, u_i \rangle| \rightarrow 1$; and (3) the normalized weight matrices converge to their rank-one approximation. Additionally, for the exponential and logistic loss, the linear predictor determined by the product of the linear layers aligns in direction
+    with its unique maximum margin solution. 
+\end{abstract}
+\tableofcontents
+
+\section{Introduction}
+% Introductory words and Related work. 
+
+\input{setup.tex}
+\input{grad_flow.tex}
+
+\section{Convergence to Maximum Margin Solution}
+
+\section{The Gradient Descent Case}
+
+\section{Experimental Results}
+
+\section{Conclusion}
+
+\newpage
+\bibliographystyle{plain}  
+\bibliography{bibliography}
+
+\appendix
+\section{Supplementary Proofs}
+
+\end{document}
