@@ -1,16 +1,107 @@
 \section{The Gradient Flow Case}
 We begin with the gradient flow case, as it turns out much of the analysis is simpler in this regime than the gradient descent case.
-Additionally, it serves a good stepping point as all of the results we show here can be ported over to the gradient descent analysis albeit 
+Additionally, it serves as a good stepping stone as all of the results we show here can be ported over to the gradient descent analysis albeit 
 with additional assumptions. Recall that in gradient flow, the weight matrices evolve according to the following ODE: 
 \[
     \frac{dW(t)}{dt} = - \nabla\mathcal{R}(W(t))
 \]
-We first assume an unbounded, strictly decreasing, and contiuously differentiable loss function $\ell$:
+We first assume an unbounded, strictly decreasing, and continuously differentiable loss function $\ell$:
 \begin{assumption} \label{assump:one}
     Let $\ell' < 0$ continuous on $\mathbb{R}$ and $\lim_{x \rightarrow \infty} \ell(x) = 0$, $\lim_{x \rightarrow -\infty} \ell(x) = \infty$.
 \end{assumption}
-Both $\lossexp,\losslog$ satisfy Assumption \ref{assump:one}. Additionally, we need another assumption on the initial risk $\mathcal{R}(W(0))$:
-\begin{assumption}
-    Let $W(0)$ be such that $\nabla\mathcal{R}(W(0)) \neq 0$. Furthermore, the initial risk is bounded by the risk induced by the trivial predictor $u=0$: 
+Both $\lossexp$ and $\losslog$ satisfy Assumption \ref{assump:one}. Additionally, we need another assumption on the initial risk $\mathcal{R}(W(0))$:
+%
+\begin{assumption} \label{assump:two}
+    Let $W(0)$ be such that $\nabla\mathcal{R}(W(0)) \neq 0$. Furthermore, the initial risk is bounded by the risk induced by the trivial predictor $w=0$:
     $\mathcal{R}(W(0)) \leq \mathcal{R}(0)$.
 \end{assumption}
+% Explain intuition for the assumption 2 here
+\par Assumption \ref{assump:two} asserts that gradient flow does not become stuck at the initial weights. Additionally, it constrains the initial risk to be bounded by that of the trivial predictor $w=0$.
+Otherwise, pathological examples where the risk never converges to zero can be constructed. 
+
+\par With the above assumptions in mind, we now state the main results. Namely, under Assumptions \ref{assump:one},~\ref{assump:two}, we show that asymptotically under gradient flow, the risk vanishes and the singular vectors of weight matrices align in direction:
+%
+\begin{theorem} \label{thm:grad_flow_align}
+Let $(u_k,v_k)$ denote the first left and right singular vectors of weight matrix $W_k$ respectively. Under Assumptions \ref{assump:one},~\ref{assump:two}, the following must hold:
+    \begin{enumerate}
+        \item $\lim_{t \rightarrow \infty} \mathcal{R}(W(t)) = 0$
+        \item For $1 \leq k \leq L$:
+        \begin{equation*}
+        \lim_{t \rightarrow \infty} \left\| \frac{W_k(t)}{\| W_k(t) \|_F} - u_k(t) v_k^\top(t)\right\|_F = 0
+        \end{equation*}
+        %Furthermore, $\|W_k\|_2 / \|W_k\|_F \rightarrow 1$.
+        \item For $1 \leq k < L$: 
+        \begin{equation*}
+        \lim_{t \rightarrow \infty} \left|\langle v_{k+1}(t), u_k(t) \rangle\right| = 1 
+        \end{equation*}
+        Hence,
+        \begin{equation*}
+            \lim_{t \rightarrow \infty} \left| \left\langle \frac{\wprod(t)}{\prod_{k=1}^L \| W_k(t)\|_F}, v_1(t) \right\rangle \right| = 1
+        \end{equation*}
+    \end{enumerate}
+\end{theorem}
+%
+The proof of this theorem relies on two key lemmas. As these two lemmas play a crucial role in showing Theorem \ref{thm:grad_flow_align} and subsequently Theorem \ref{thm:grad_descent_align}, 
+distilled proofs can be found in Section \ref{sec:supp_proofs}.
+%
+For any $R > 0$, define 
+\[
+    \mathcal{B}(R) := \left\{W \bigg| \max_{1 \leq k \leq L} \|W_k\|_F \leq R \right\}
+\] 
+
+\begin{lemma} \label{lem:uni_bound_w_grad}
+    Under Assumptions \ref{assump:one},~\ref{assump:two}, for all $R > 0$, there exists a constant $\epsilon(R) > 0$ such that for all $t \geq 1$ and $W \in \mathcal{B}(R)$:
+    \[
+        \| \partial \mathcal{R} / \partial W_1 \|_F \geq \epsilon(R)
+    \]
+    Therefore, gradient flow only spends a finite amount of time within $\mathcal{B}(R)$, directly showing that $\lim_{t \rightarrow \infty }\max_{1 \leq k \leq L} \|W_k\|_F = \infty$.
+\end{lemma}
+%
+\begin{proofsketch}
+A more detailed derivation is shown in Section \ref{sec:uni_bound_w_grad_proof}. The idea is that for any arbitrarily small $\epsilon$, if $\|\partial \mathcal{R} / \partial W_1 \|_F = \|W_L \dots W_2\|\cdot \|\nabla\mathcal{R}(\wprod) \| \leq \epsilon$, then a lower bound on $\|\nabla \mathcal{R}(\wprod)\|$ shows that 
+$\|W_L \cdots W_2\|$ and thus $\|\wprod\|$ must vanish in the limit. Therefore, $\mathcal{R}(W(t)) \rightarrow \mathcal{R}(0)$, which contradicts Assumption \ref{assump:two} and the fact that gradient flow never increases the risk. 
+\end{proofsketch}
+
+\par The second lemma shows that the first left and right singular vectors between layers asymptotically align in direction. Therefore, the normalized linear predictor $\wprod / \prod_k \|W_k\|_F$ aligns with the right singular vector of the input layer $v_1$.
+%
+Define 
+\[
+    D := \left(\max_{1 \leq k \leq L} \|W_k(0)\|_F^2 \right) - \|W_L(0)\|_F^2 + \sum_{k=1}^{L-1}\left\|W_{k+1}^\top(0)W_{k+1}(0) - W_k(0)W_k^\top(0)\right\|_2 
+\]
+
+\begin{lemma} \label{lem:layer_align}
+Gradient flow satisfies the following properties for $t \geq 0$:
+\begin{enumerate}
+    \item For all $1 \leq k \leq L$, we have that $\|W_k\|_F^2 - \|W_k\|_2^2 \leq D$
+    \item For all $1 \leq k< L$, 
+    \[
+        \langle v_{k+1}, u_k \rangle^2 \geq 1 - \frac{D + \|W_{k+1}(0)\|_2^2 + \|W_{k}(0)\|_2^2}{\|W_{k+1}\|_2^2} 
+    \]
+    \item Suppose $\max_{1 \leq k \leq L} \| W_k\|_F \rightarrow \infty$, then
+    \[
+        \lim_{t \rightarrow \infty}\left|\left\langle \frac{\wprod}{\prod_{k=1}^L \|W_k\|_F}, v_1 \right\rangle  \right| = 1
+    \]
+\end{enumerate}
+\end{lemma}
+\begin{proofsketch}
+    A derivation can be found in Section \ref{sec:layer_align_proof}.
+\end{proofsketch}
+\begin{corollary} \label{cor:norm_unbounded}
+    Under Assumptions \ref{assump:one},~\ref{assump:two}, for all $1 \leq k \leq L$,
+    \[
+        \lim_{t \rightarrow \infty} \|W_k\|_F = \infty
+    \]
+    In fact, 
+    \[
+        \lim_{t \rightarrow \infty} \frac{\|W_k\|_2}{\|W_k\|_F} = 1
+    \]
+\end{corollary}
+%
+\begin{proof}
+By taking the trace of both sides of Equation \ref{eq:balanced_layers}, we have $\|W_{k+1}(t)\|_F^2 - \|W_{k+1}(0)\|_F^2 = \|W_k(t)\|_F^2 - \|W_k(0)\|_F^2$. Hence, the difference of squares between the Frobenius norms of the weight matrices stays constant across time. By Lemma \ref{lem:uni_bound_w_grad}, since 
+$\lim_{t \rightarrow \infty }\max_{1 \leq k \leq L} \|W_k\|_F = \infty$, we arrive at the first claim.
+For the second, combining the first claim of Lemma \ref{lem:layer_align} and $\|W_k\|_F \rightarrow \infty$ for all $k$ suffices.
+\end{proof}
+%
+Notice that by part one of Lemma \ref{lem:layer_align} and Corollary \ref{cor:norm_unbounded}, we know that $\|W_k\|_2 \rightarrow \infty$. Hence, by the proofs of parts two and three of Lemma \ref{lem:layer_align}, we can show the second and third claims of Theorem \ref{thm:grad_flow_align}.
+

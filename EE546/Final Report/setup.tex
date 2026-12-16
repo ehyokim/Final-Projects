@@ -1,13 +1,13 @@
-\section{Setup and Notation}
+\section{Setup and Notation} \label{sec:setup}
 Let $\{x_i, y_i\}_{i=1}^n$ be the set of data points and their binary class labels such that 
-$x_i \in \mathbb{R}^d$ and $y \in \{1,-1\}$. We assume that the data points are linearly separable, that is there
+$x_i \in \mathbb{R}^d$, $\|x_i\| \leq 1$, and $y_i \in \{-1,+1\}$. We assume that the data points are linearly separable, that is, there
 exists a unit vector $u \in \mathbb{R}^d$ and a constant $b > 0$ such that for all $(x_i,y_i)$:
 \[
     \begin{split}
         y_i\langle u, x_i \rangle \geq b
     \end{split}
 \]
-\par We will be working with linear networks in this review. Denote $W_k,\ 1 \leq k \leq L$ be the weight matrix of the $\nth{k}$ layer of the network.
+\par We will be working with linear networks in this review. Let $W_k$, $1 \leq k \leq L$, be the weight matrix of the $\nth{k}$ layer of the network.
 The linear predictor determined by the network can be found by the product of the weight matrices:
 \begin{align*}
     & \wprod  := (W_L \cdots W_1)^\top, \quad W_k \in \mathbb{R}^{d_k \times d_{k-1}} \\ 
@@ -16,12 +16,24 @@ The linear predictor determined by the network can be found by the product of th
 Furthermore, let $W = (W_L, \cdots, W_1)$ denote the total parameters of the network. 
 \par Define $z_i := y_i x_i$ and $\ell:\mathbb{R} \rightarrow \mathbb{R}$ to be a loss function such that the empirical risk is defined to be
 \[
-    \mathcal{R}(W) = \frac{1}{n}\sum_{i=1}^{n} \ell\left(y_i W_L \cdots W_1 x_i\right) = \frac{1}{n}\sum_{i=1}^{n} \ell\left(\langle \wprod, z_i \rangle \right) 
+    \mathcal{R}(W) = \frac{1}{n}\sum_{i=1}^{n} \ell\left(y_i W_L \cdots W_1 x_i\right) = \frac{1}{n}\sum_{i=1}^{n} \ell\left(\langle \wprod, z_i \rangle \right)
 \]
+With a slight abuse of notation, for any linear predictor $w \in \mathbb{R}^d$ we also write
+\[
+    \mathcal{R}(w) := \frac{1}{n}\sum_{i=1}^{n} \ell\left(\langle w, z_i \rangle\right), \qquad
+    \nabla\mathcal{R}(w) = \frac{1}{n}\sum_{i=1}^{n} \ell'\left(\langle w, z_i \rangle\right) z_i \in \mathbb{R}^d
+\]
+so that $\mathcal{R}(W) = \mathcal{R}(\wprod)$. However, note that $\nabla\mathcal{R}(W)$ and $\nabla\mathcal{R}(\wprod)$ are generally different.
 The two primary loss functions we will be investigating in this review will be the exponential and logistic loss functions:
 \begin{equation*}
     \begin{split}
         \lossexp(x) & = e^{-x} \\
-        \losslog(x) & = \ln{(1 + e^{-x})} 
+        \losslog(x) & = \ln{(1 + e^{-x})}
     \end{split}
 \end{equation*}
+Finally, let $\gamma$ denote the \textbf{maximum margin} and $\bar{u}$ the unique unit vector attaining it:
+\[
+    \gamma := \max_{\|u\|_2=1} \min_{1 \leq i \leq n} \langle u, z_i \rangle, \qquad
+    \bar{u} := \argmax_{\|u\|_2=1} \min_{1 \leq i \leq n} \langle u, z_i \rangle
+\]
+By linear separability, $\gamma \geq b > 0$. The unit vector $\bar{u}$ will be referred to as the \textbf{maximum margin solution}.

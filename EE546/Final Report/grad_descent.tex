@@ -1,0 +1,58 @@
+\section{The Gradient Descent Case} \label{sec:grad_descent}
+Analogous results hold for the discretized gradient descent case:
+\[
+W(t+1) = W(t) - \eta_t \nabla \mathcal{R}(W(t)) \quad (t \in \mathbb{Z}_{\geq 0})
+\]
+provided technical assumptions on $\ell$ and the adaptive step size $\eta_t$.
+The main technical obstacle is that, unlike gradient flow, gradient descent may actually increase the risk.
+For this reason, we require additional assumptions. One such assumption requires that the loss function is sufficiently smooth:
+%
+\begin{assumption}\label{assump:four}
+The loss function $\ell$ is $\beta$-smooth and $G$-Lipschitz.
+\end{assumption}
+%
+This is satisfied by $\losslog$. Under this assumption, the risk is smooth as long as the weights stay bounded:
+%
+\begin{lemma} \label{lem:risk_smooth}
+Under Assumption \ref{assump:four}, for any $R \geq 1$, the risk $\mathcal{R}(W)$ is $\mathcal{L}(R)$-smooth on $\mathcal{B}(R)$, where
+\[
+    \mathcal{L}(R) := 2L^2 R^{2L-2} (\beta + G)
+\]
+\end{lemma}
+%
+This lemma will be stated without proof (see \cite[Lemma 3.2]{ji2018gradient}). The smoothness property allows us to formulate a type of 
+descent lemma on $\mathcal{R}(W)$.
+%
+\begin{lemma} \label{lem:descent}
+Under Assumption \ref{assump:four}, if $W(t), W(t+1) \in \mathcal{B}(R)$ for some $R \geq 1$ and a constant step size $\eta_t = 1/\mathcal{L}(R)$, then
+\begin{equation} \label{eq:gd_descent}
+    \mathcal{R}(W(t+1)) \leq \mathcal{R}(W(t)) - \frac{\eta_t}{2}\|\nabla\mathcal{R}(W(t))\|^2
+\end{equation}
+\end{lemma}
+%
+The derivation for this lemma follows \cite[Lemma 3.4]{bubeck2015convex}.
+%
+\par Observe that Lemma \ref{lem:descent} only applies while the iterates stay inside $\mathcal{B}(R)$. A pressing issue is that gradient descent with a constant step size eventually leaves $\mathcal{B}(R)$, which may increase the risk.
+The solution is to adjust the step size adaptively:
+%
+\begin{assumption}\label{assump:five}
+The descent step size is $\eta_t = \min\{1/\mathcal{L}(R_t),1\}$ s.t.
+\begin{enumerate}
+    \item $\max_k \|W_k(t)\|_F \leq R_t - 1$
+    \item If the above holds for $W(t+1)$, then $R_{t+1} = R_t$
+\end{enumerate}
+where $\mathcal{L}(R)$ is the smoothness constant from Lemma \ref{lem:risk_smooth}.
+\end{assumption}
+%
+In practice, Assumption \ref{assump:five} can be satisfied by a line search.
+%
+\begin{theorem} \label{thm:grad_descent_align}
+Under Assumptions \ref{assump:one},~\ref{assump:two},~\ref{assump:three},~\ref{assump:four}, and~\ref{assump:five}, the results of Theorems \ref{thm:grad_flow_align},~\ref{thm:max_margin} hold for gradient descent.
+\end{theorem}
+%
+The proofs follow the gradient flow case closely, hence they will be omitted for brevity. The main difference is that each discrete step introduces an error of the form $\sum_{t=0}^\infty\eta_t^2 \|\nabla\mathcal{R}(W(t))\|^2$ into identities that held under gradient flow.
+Lemma \ref{lem:descent} keeps the accumulated error bounded: since $\eta_t \leq 1$, summing Equation \ref{eq:gd_descent} over $t$ yields a telescoping sum, whose value can be bounded as the risk is non-negative.
+\[
+    \sum_{t=0}^{\infty} \eta_t^2 \|\nabla\mathcal{R}(W(t))\|^2 \leq \sum_{t=0}^{\infty} \eta_t \|\nabla\mathcal{R}(W(t))\|^2 \leq 2\mathcal{R}(W(0))
+\]
+Since every $\|W_k\|_F \rightarrow \infty$, this \emph{bounded} error is asymptotically negligible.

@@ -1,0 +1,763 @@
+{
+  "paper": "Ji & Telgarsky (2019), Gradient descent aligns the layers of deep linear networks",
+  "config": {
+    "depths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "grid_depths": [
+      1,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "dim": 2,
+    "n": 400,
+    "width": 2,
+    "init": "gaussian",
+    "init_scale": 1.0,
+    "loss": "logistic",
+    "step": "armijo",
+    "lr": 0.5,
+    "iters": 100000,
+    "seed": 5,
+    "replicates": 30,
+    "workers": null,
+    "out": null,
+    "fig1b_iters": 250,
+    "fig1a_radius": "log"
+  },
+  "init_seeds": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "data": {
+    "n": 400,
+    "d": 2,
+    "seed": 5,
+    "gamma": 0.21458835222576114,
+    "ubar": [
+      -0.9992103975689623,
+      -0.03973136531854851
+    ],
+    "n_support_vectors": 2
+  },
+  "assumptions": {
+    "data: ||x_i|| <= 1": true,
+    "data: separable through origin (gamma > 0)": true,
+    "2.7: support vectors span R^d": true,
+    "1.1: loss": "logistic",
+    "3.1: l' Lipschitz and bounded": true,
+    "1.2: init": "redrawn until R(W(0)) <= l(0) and grad != 0 (every run)",
+    "3.5: step rule": "line search enforcing eq. (3.3), eta<=1, eq. (C.6)"
+  },
+  "checks": {
+    "runs": 300,
+    "all_stopped_at_max_iterations": true,
+    "runs_with_a_risk_increase": 0,
+    "runs_violating_lemma_C7": 0,
+    "runs_violating_eq_C17": 0
+  },
+  "main_seed": {
+    "1": {
+      "dims": [
+        2,
+        1
+      ],
+      "init": {
+        "draws": 1,
+        "risk0": 0.6792697224524266,
+        "loss_at_0": 0.6931471805599453,
+        "grad_norm0": 0.2248302521015674
+      },
+      "info": {
+        "L": 1,
+        "D": 0.0,
+        "risk_W0": 0.6792697224524266,
+        "iterations_run": 100000,
+        "stop_reason": "max iterations",
+        "risk_increases": 0,
+        "seconds": 820.35
+      },
+      "final": {
+        "iterations": 100000,
+        "risk": 0.00011731869006547192,
+        "ratio_spec_over_fro": [
+          1.0
+        ],
+        "adjacent_alignment": [],
+        "v1_dot_ubar": 0.9994690470695108,
+        "cos_wprod_ubar": 0.9994690470695108,
+        "normalized_margin": 0.20091394516315425,
+        "corollary_3_8_margin": 0.20091394516315425,
+        "fro_norms": [
+          25.584812
+        ],
+        "effective_time_sum_eta": 100000.0
+      }
+    },
+    "2": {
+      "dims": [
+        2,
+        2,
+        1
+      ],
+      "init": {
+        "draws": 3,
+        "risk0": 0.6406537763892922,
+        "loss_at_0": 0.6931471805599453,
+        "grad_norm0": 0.19938955603401579
+      },
+      "info": {
+        "L": 2,
+        "D": 0.47558587814573927,
+        "risk_W0": 0.6406537763892922,
+        "iterations_run": 100000,
+        "stop_reason": "max iterations",
+        "risk_increases": 0,
+        "seconds": 599.57
+      },
+      "final": {
+        "iterations": 100000,
+        "risk": 2.1956692354256183e-06,
+        "ratio_spec_over_fro": [
+          0.998972,
+          1.0
+        ],
+        "adjacent_alignment": [
+          0.999958
+        ],
+        "v1_dot_ubar": 0.9999256622248679,
+        "cos_wprod_ubar": 0.9999205303980583,
+        "normalized_margin": 0.20932447734023027,
+        "corollary_3_8_margin": 0.2091005812115275,
+        "fro_norms": [
+          6.411558,
+          6.41005
+        ],
+        "effective_time_sum_eta": 100000.0
+      }
+    },
+    "3": {
+      "dims": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "init": {
+        "draws": 1,
+        "risk0": 0.6751709351717463,
+        "loss_at_0": 0.6931471805599453,
+        "grad_norm0": 0.10949332824766966
+      },
+      "info": {
+        "L": 3,
+        "D": 4.655250065994821,
+        "risk_W0": 0.6751709351717463,
+        "iterations_run": 100000,
+        "stop_reason": "max iterations",
+        "risk_increases": 0,
+        "seconds": 10.23
+      },
+      "final": {
+        "iterations": 100000,
+        "risk": 3.758567669230428e-07,
+        "ratio_spec_over_fro": [
+          0.987659,
+          0.999603,
+          1.0
+        ],
+        "adjacent_alignment": [
+          0.999964,
+          0.999972
+        ],
+        "v1_dot_ubar": 0.999990879330792,
+        "cos_wprod_ubar": 0.9999844045161954,
+        "normalized_margin": 0.21226065230673377,
+        "corollary_3_8_margin": 0.20954497257362623,
+        "fro_norms": [
+          3.688847,
+          3.761396,
+          3.537336
+        ],
+        "effective_time_sum_eta": 100000.0
+      }
+    },
+    "4": {
+      "dims": [
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "init": {
+        "draws": 2,
+        "risk0": 0.6626744205926843,
+        "loss_at_0": 0.6931471805599453,
+        "grad_norm0": 0.1656266082524499
+      },
+      "info": {
+        "L": 4,
+        "D": 9.008938183796499,
+        "risk_W0": 0.6626744205926843,
+        "iterations_run": 100000,
+        "stop_reason": "max iterations",
+        "risk_increases": 0,
+        "seconds": 13.24
+      },
+      "final": {
+        "iterations": 100000,
+        "risk": 1.3311058752995388e-07,
+        "ratio_spec_over_fro": [
+          0.976234,
+          0.903852,
+          0.97885,
+          1.0
+        ],
+        "adjacent_alignment": [
+          0.999799,
+          0.99958,
+          0.998469
+        ],
+        "v1_dot_ubar": 0.9998806065491201,
+        "cos_wprod_ubar": 0.9999176123698273,
+        "normalized_margin": 0.20922839496710338,
+        "corollary_3_8_margin": 0.18041469965996687,
+        "fro_norms": [
+          2.659401,
+          2.987351,
+          3.05871,
+          2.528794
+        ],
+        "effective_time_sum_eta": 100000.0
+      }
+    },
+    "5": {
+      "dims": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "init": {
+        "draws": 1,
+        "risk0": 0.6910817312054056,
+        "loss_at_0": 0.6931471805599453,
+        "grad_norm0": 0.0529767747988469
+      },
+      "info": {
+        "L": 5,
+        "D": 4.803940072645241,
+        "risk_W0": 0.6910817312054056,
+        "iterations_run": 100000,
+        "stop_reason": "max iterations",
+        "risk_increases": 0,
+        "seconds": 12.6
+      },
+      "final": {
+        "iterations": 100000,
+        "risk": 6.65113899338737e-08,
+        "ratio_spec_over_fro": [
+          0.968614,
+          0.998962,
+          0.996325,
+          0.986034,
+          1.0
+        ],
+        "adjacent_alignment": [
+          0.999816,
+          0.998553,
+          0.994238,
+          0.996358
+        ],
+        "v1_dot_ubar": 0.9999117055129625,
+        "cos_wprod_ubar": 0.9999603461187418,
+        "normalized_margin": 0.21247324576010573,
+        "corollary_3_8_margin": 0.20016093726401502,
+        "fro_norms": [
+          2.329204,
+          2.447698,
+          2.199664,
+          2.178535,
+          2.173196
+        ],
+        "effective_time_sum_eta": 100000.0
+      }
+    },
+    "6": {
+      "dims": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "init": {
+        "draws": 2,
+        "risk0": 0.6420673891321715,
+        "loss_at_0": 0.6931471805599453,
+        "grad_norm0": 0.4077224471391521
+      },
+      "info": {
+        "L": 6,
+        "D": 14.57297467335087,
+        "risk_W0": 0.6420673891321715,
+        "iterations_run": 100000,
+        "stop_reason": "max iterations",
+        "risk_increases": 0,
+        "seconds": 15.33
+      },
+      "final": {
+        "iterations": 100000,
+        "risk": 3.7751108079628945e-08,
+        "ratio_spec_over_fro": [
+          0.955434,
+          0.93909,
+          0.988366,
+          0.995877,
+          0.979657,
+          1.0
+        ],
+        "adjacent_alignment": [
+          0.976219,
+          0.993852,
+          0.952615,
+          0.994768,
+          0.950399
+        ],
+        "v1_dot_ubar": 0.9967345418239552,
+        "cos_wprod_ubar": 0.9999872482741469,
+        "normalized_margin": 0.2133910060977448,
+        "corollary_3_8_margin": 0.16281771964237107,
+        "fro_norms": [
+          2.350891,
+          1.764992,
+          2.476206,
+          1.728022,
+          2.076676,
+          2.075168
+        ],
+        "effective_time_sum_eta": 100000.0
+      }
+    },
+    "7": {
+      "dims": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "init": {
+        "draws": 3,
+        "risk0": 0.6865776795568701,
+        "loss_at_0": 0.6931471805599453,
+        "grad_norm0": 0.13701001875424784
+      },
+      "info": {
+        "L": 7,
+        "D": 12.828188666374619,
+        "risk_W0": 0.6865776795568701,
+        "iterations_run": 100000,
+        "stop_reason": "max iterations",
+        "risk_increases": 0,
+        "seconds": 14.81
+      },
+      "final": {
+        "iterations": 100000,
+        "risk": 2.5819456713249712e-08,
+        "ratio_spec_over_fro": [
+          0.961507,
+          0.988757,
+          0.968694,
+          0.941959,
+          0.906112,
+          0.997954,
+          1.0
+        ],
+        "adjacent_alignment": [
+          0.995271,
+          0.999891,
+          0.92259,
+          0.874942,
+          0.999545,
+          0.970896
+        ],
+        "v1_dot_ubar": 0.9985819467229481,
+        "cos_wprod_ubar": 0.9997472809551236,
+        "normalized_margin": 0.2051779979499251,
+        "corollary_3_8_margin": 0.13537214152992183,
+        "fro_norms": [
+          1.713378,
+          1.795384,
+          1.750691,
+          2.339409,
+          2.057998,
+          2.177771,
+          1.622748
+        ],
+        "effective_time_sum_eta": 99999.5
+      }
+    },
+    "8": {
+      "dims": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "init": {
+        "draws": 1,
+        "risk0": 0.6919030693195976,
+        "loss_at_0": 0.6931471805599453,
+        "grad_norm0": 0.033244496471265976
+      },
+      "info": {
+        "L": 8,
+        "D": 14.488879641869964,
+        "risk_W0": 0.6919030693195976,
+        "iterations_run": 100000,
+        "stop_reason": "max iterations",
+        "risk_increases": 0,
+        "seconds": 17.89
+      },
+      "final": {
+        "iterations": 100000,
+        "risk": 1.747767654342967e-08,
+        "ratio_spec_over_fro": [
+          0.943314,
+          0.998423,
+          0.993539,
+          0.969487,
+          0.99275,
+          0.977686,
+          0.957344,
+          1.0
+        ],
+        "adjacent_alignment": [
+          0.999492,
+          0.994811,
+          0.973675,
+          0.958517,
+          0.923188,
+          0.971398,
+          0.96243
+        ],
+        "v1_dot_ubar": 0.9984054418297421,
+        "cos_wprod_ubar": 0.9989008606198767,
+        "normalized_margin": 0.2032645725776865,
+        "corollary_3_8_margin": 0.14269521180518757,
+        "fro_norms": [
+          1.740123,
+          1.902972,
+          1.562944,
+          1.532409,
+          1.934832,
+          2.321479,
+          1.679044,
+          1.498873
+        ],
+        "effective_time_sum_eta": 99999.5
+      }
+    },
+    "9": {
+      "dims": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "init": {
+        "draws": 4,
+        "risk0": 0.6919354059590588,
+        "loss_at_0": 0.6931471805599453,
+        "grad_norm0": 0.023545505435131005
+      },
+      "info": {
+        "L": 9,
+        "D": 14.798364536518509,
+        "risk_W0": 0.6919354059590588,
+        "iterations_run": 100000,
+        "stop_reason": "max iterations",
+        "risk_increases": 0,
+        "seconds": 18.22
+      },
+      "final": {
+        "iterations": 100000,
+        "risk": 1.2702597031306533e-08,
+        "ratio_spec_over_fro": [
+          0.816301,
+          0.999976,
+          0.938885,
+          0.886406,
+          0.986848,
+          0.896224,
+          0.990824,
+          0.941469,
+          1.0
+        ],
+        "adjacent_alignment": [
+          0.965803,
+          0.999833,
+          0.999489,
+          0.999999,
+          0.952166,
+          0.854303,
+          0.914557,
+          0.999998
+        ],
+        "v1_dot_ubar": 0.9911292533136444,
+        "cos_wprod_ubar": 0.998521109776081,
+        "normalized_margin": 0.19164479284790192,
+        "corollary_3_8_margin": 0.088267747397065,
+        "fro_norms": [
+          2.112637,
+          1.834311,
+          2.193124,
+          1.451568,
+          1.412421,
+          1.740715,
+          1.976773,
+          1.757099,
+          1.354247
+        ],
+        "effective_time_sum_eta": 100000.0
+      }
+    },
+    "10": {
+      "dims": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "init": {
+        "draws": 1,
+        "risk0": 0.6929394123269944,
+        "loss_at_0": 0.6931471805599453,
+        "grad_norm0": 0.006556474976320451
+      },
+      "info": {
+        "L": 10,
+        "D": 21.265635591987962,
+        "risk_W0": 0.6929394123269944,
+        "iterations_run": 100000,
+        "stop_reason": "max iterations",
+        "risk_increases": 0,
+        "seconds": 21.08
+      },
+      "final": {
+        "iterations": 100000,
+        "risk": 9.717972660383372e-09,
+        "ratio_spec_over_fro": [
+          0.931489,
+          0.998112,
+          0.991526,
+          0.967574,
+          0.988799,
+          0.980228,
+          0.99688,
+          0.903269,
+          0.990441,
+          1.0
+        ],
+        "adjacent_alignment": [
+          0.998954,
+          0.992048,
+          0.953434,
+          0.926781,
+          0.901909,
+          0.946091,
+          0.994603,
+          0.987522,
+          0.994687
+        ],
+        "v1_dot_ubar": 0.9948836166849472,
+        "cos_wprod_ubar": 0.996334576307719,
+        "normalized_margin": 0.19356663158259624,
+        "corollary_3_8_margin": 0.11175334343689121,
+        "fro_norms": [
+          1.581144,
+          1.751684,
+          1.374722,
+          1.339534,
+          1.78704,
+          2.200114,
+          1.503504,
+          1.384281,
+          2.228868,
+          1.27562
+        ],
+        "effective_time_sum_eta": 100000.0
+      }
+    }
+  },
+  "median_over_initializations": {
+    "1": {
+      "angle0_deg": 42.60163004642317,
+      "angle_end_deg": 1.873202849665867,
+      "risk_end": 0.0001173225252880493,
+      "steps_to_risk_0p01": 744.0,
+      "min_ratio0": null,
+      "min_ratio_end": null,
+      "min_adj0": null,
+      "min_adj_end": null
+    },
+    "2": {
+      "angle0_deg": 48.369274346450155,
+      "angle_end_deg": 0.7496301973690902,
+      "risk_end": 2.1950307612963796e-06,
+      "steps_to_risk_0p01": 47.0,
+      "min_ratio0": 0.9879861506220359,
+      "min_ratio_end": 0.9980294246326542,
+      "min_adj0": 0.6417509235839012,
+      "min_adj_end": 0.9999587782814364
+    },
+    "3": {
+      "angle0_deg": 51.87149361055856,
+      "angle_end_deg": 0.5511402665006062,
+      "risk_end": 3.749659418162791e-07,
+      "steps_to_risk_0p01": 17.0,
+      "min_ratio0": 0.9576979195898114,
+      "min_ratio_end": 0.989342879362748,
+      "min_adj0": 0.3605158094507406,
+      "min_adj_end": 0.998842424313116
+    },
+    "4": {
+      "angle0_deg": 45.61949534128814,
+      "angle_end_deg": 0.5281045978536353,
+      "risk_end": 1.327942657308545e-07,
+      "steps_to_risk_0p01": 10.0,
+      "min_ratio0": 0.8831360597710707,
+      "min_ratio_end": 0.9481805342478656,
+      "min_adj0": 0.2768668257668097,
+      "min_adj_end": 0.9886923977887978
+    },
+    "5": {
+      "angle0_deg": 42.14870988964191,
+      "angle_end_deg": 0.6784921633029317,
+      "risk_end": 6.557225140555058e-08,
+      "steps_to_risk_0p01": 8.0,
+      "min_ratio0": 0.8911786929537762,
+      "min_ratio_end": 0.9315533347089483,
+      "min_adj0": 0.23756516505174502,
+      "min_adj_end": 0.9767835469090942
+    },
+    "6": {
+      "angle0_deg": 51.12859864447466,
+      "angle_end_deg": 1.2016035549511173,
+      "risk_end": 3.861620041464766e-08,
+      "steps_to_risk_0p01": 6.5,
+      "min_ratio0": 0.8587494837808449,
+      "min_ratio_end": 0.8976990454897869,
+      "min_adj0": 0.22504907309124664,
+      "min_adj_end": 0.9432807668606122
+    },
+    "7": {
+      "angle0_deg": 26.488533235194893,
+      "angle_end_deg": 1.004710952489058,
+      "risk_end": 2.5194085090660422e-08,
+      "steps_to_risk_0p01": 5.0,
+      "min_ratio0": 0.8382148235307647,
+      "min_ratio_end": 0.8927625925262754,
+      "min_adj0": 0.25769319096182947,
+      "min_adj_end": 0.9184439071707983
+    },
+    "8": {
+      "angle0_deg": 39.44226728561114,
+      "angle_end_deg": 1.223997830425748,
+      "risk_end": 1.8302204789336752e-08,
+      "steps_to_risk_0p01": 5.5,
+      "min_ratio0": 0.8456222911283431,
+      "min_ratio_end": 0.8753583311670778,
+      "min_adj0": 0.20433244823421917,
+      "min_adj_end": 0.8935528793094651
+    },
+    "9": {
+      "angle0_deg": 38.94324485635137,
+      "angle_end_deg": 1.4726629664650117,
+      "risk_end": 1.3543495678701965e-08,
+      "steps_to_risk_0p01": 7.0,
+      "min_ratio0": 0.8501791898800617,
+      "min_ratio_end": 0.8289379787877538,
+      "min_adj0": 0.12912123793829633,
+      "min_adj_end": 0.8064458087102895
+    },
+    "10": {
+      "angle0_deg": 38.64754331974173,
+      "angle_end_deg": 3.582190835915749,
+      "risk_end": 1.0519996635530676e-08,
+      "steps_to_risk_0p01": 5.0,
+      "min_ratio0": 0.8230650665204277,
+      "min_ratio_end": 0.8263230923337161,
+      "min_adj0": 0.15088436799222554,
+      "min_adj_end": 0.6841183271623217
+    }
+  },
+  "seconds": 2639.7
+}

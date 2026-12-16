@@ -1,0 +1,16 @@
+\section{Introduction}
+% Introductory words and Related work. 
+Regularization techniques are used in machine learning to bias the training process towards so-called ``low-complexity'' models. Usual, well-known 
+regularization schemes append a penalty term to an appropriate loss function. In contrast, \textbf{implicit regularization} imbues this bias through optimization dynamics alone.
+In particular, gradient descent has been observed to perform regularization \textbf{in tandem} with optimizing over the loss function \cite{soudry2017implicit,gunasekar2018implicit}. 
+\par It has been observed that linear networks trained on linearly separable data can exhibit this sort of behavior \cite{gunasekar2018implicit,soudry2017implicit,ji2018gradient}. This is sometimes called \textbf{weight matrix alignment}, which involves two
+prominent asymptotic behaviors:
+    \begin{enumerate}
+        \item The singular vectors between consecutive layers align with one another as gradient descent iterates.
+        \item The normalized weight matrices converge to their rank-one approximations as the risk decreases. This can be seen as implicit regularization where gradient descent nudges the models towards ``low-complexity'' solutions.
+    \end{enumerate}
+
+This review article attempts to provide a cursory but informative view on \cite{ji2018gradient}. The main takeaway is that
+under certain assumptions, gradient descent both minimizes the risk and performs weight matrix alignment in parallel. Specifically, we observe the alignment of the singular vectors between layers. Furthermore, for 
+the exponential and logistic loss, the normalized linear predictor determined by a deep linear network converges to the unique maximum margin solution on linearly separable data. Numerical simulations on synthetic data are also presented and discussed.
+\par We note that we do not attempt to be exhaustive with the proofs and simply refer the reader to the appropriate section in \cite{ji2018gradient}. Distilled proofs are deliberately left out of the main text for brevity and can instead be found in the appendix.

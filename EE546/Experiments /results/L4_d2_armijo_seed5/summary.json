@@ -1,0 +1,131 @@
+{
+  "paper": "Ji & Telgarsky (2019), Gradient descent aligns the layers of deep linear networks",
+  "config": {
+    "dim": 2,
+    "n": 400,
+    "layers": 4,
+    "width": null,
+    "widths": null,
+    "init": "gaussian",
+    "init_scale": 1.0,
+    "loss": "logistic",
+    "step": "armijo",
+    "lr": 0.5,
+    "iters": 100000,
+    "no_baseline": false,
+    "seed": 5,
+    "data_seed": null,
+    "out": null,
+    "fig1b_iters": 250,
+    "fig1a_radius": "log",
+    "dims": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ]
+  },
+  "data": {
+    "n": 400,
+    "d": 2,
+    "seed": 5,
+    "gamma": 0.21458835222576114,
+    "ubar": [
+      -0.9992103975689623,
+      -0.03973136531854851
+    ],
+    "n_support_vectors": 2,
+    "draws": 1
+  },
+  "assumptions": {
+    "data: ||x_i|| <= 1": true,
+    "data: separable through origin (gamma > 0)": true,
+    "2.7: support vectors span R^d": true,
+    "1.1: loss": "logistic",
+    "3.1: l' Lipschitz and bounded": true,
+    "1.2: init (per depth)": {
+      "4": {
+        "draws": 2,
+        "risk0": 0.6626744205926843,
+        "loss_at_0": 0.6931471805599453,
+        "grad_norm0": 0.1656266082524499
+      },
+      "1": {
+        "draws": 1,
+        "risk0": 0.6792697224524266,
+        "loss_at_0": 0.6931471805599453,
+        "grad_norm0": 0.2248302521015674
+      }
+    },
+    "3.5: step rule": "line search enforcing eq. (3.3), eta<=1, eq. (C.6)"
+  },
+  "D_lemma_2_6": 9.008938183796499,
+  "runs": {
+    "4": {
+      "info": {
+        "L": 4,
+        "D": 9.008938183796499,
+        "risk_W0": 0.6626744205926843,
+        "iterations_run": 100000,
+        "stop_reason": "max iterations",
+        "risk_increases": 0,
+        "seconds": 5.16
+      },
+      "final": {
+        "iterations": 100000,
+        "risk": 1.3311058752995388e-07,
+        "ratio_spec_over_fro": [
+          0.976234,
+          0.903852,
+          0.97885,
+          1.0
+        ],
+        "adjacent_alignment": [
+          0.999799,
+          0.99958,
+          0.998469
+        ],
+        "v1_dot_ubar": 0.9998806065491201,
+        "cos_wprod_ubar": 0.9999176123698273,
+        "normalized_margin": 0.20922839496710338,
+        "corollary_3_8_margin": 0.18041469965996687,
+        "fro_norms": [
+          2.659401,
+          2.987351,
+          3.05871,
+          2.528794
+        ],
+        "effective_time_sum_eta": 100000.0
+      }
+    },
+    "1": {
+      "info": {
+        "L": 1,
+        "D": 0.0,
+        "risk_W0": 0.6792697224524266,
+        "iterations_run": 100000,
+        "stop_reason": "max iterations",
+        "risk_increases": 0,
+        "seconds": 2.75
+      },
+      "final": {
+        "iterations": 100000,
+        "risk": 0.00011731869006547192,
+        "ratio_spec_over_fro": [
+          1.0
+        ],
+        "adjacent_alignment": [],
+        "v1_dot_ubar": 0.9994690470695108,
+        "cos_wprod_ubar": 0.9994690470695108,
+        "normalized_margin": 0.20091394516315425,
+        "corollary_3_8_margin": 0.20091394516315425,
+        "fro_norms": [
+          25.584812
+        ],
+        "effective_time_sum_eta": 100000.0
+      }
+    }
+  },
+  "notes": []
+}

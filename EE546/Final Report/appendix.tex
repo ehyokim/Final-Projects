@@ -1,0 +1,217 @@
+\subsection{Proof of Lemma \ref{lem:uni_bound_w_grad}} \label{sec:uni_bound_w_grad_proof}
+Fix some $R > 0$. For the sake of contradiction, suppose that for all $\epsilon > 0$,
+under Assumptions \ref{assump:one},~\ref{assump:two}, there exists a time step $t \geq 1$ such that $W \in \mathcal{B}(R)$ and we have $\|\partialRWOne\|_F \leq \epsilon$. 
+A careful derivation using the chain rule and matrix differentiation identities shows that:
+\[
+    \frac{\partial \mathcal{R}}{\partial W_k}
+    = W_{k+1}^\top \cdots W_L^\top \, \nabla \mathcal{R}(\wprod)^\top \, W_1^\top \cdots W_{k-1}^\top
+\]
+%
+By the formula for the Frobenius norm for outer products, we see that the identity above with respect to $W_1$ becomes
+\begin{equation} \label{eq:partial_w1_frob}
+    \left\| \frac{\partial \mathcal{R}}{\partial W_1} \right\|_F
+    = \left\| W_2^\top \cdots W_L^\top \nabla \mathcal{R}(\wprod)^\top \right\|_F
+    = \| W_L \cdots W_2 \| \, \| \nabla \mathcal{R}(\wprod) \|
+    \leq \epsilon
+\end{equation}
+%
+Let $\gamma$, $\bar{u}$ be respectively the maximum margin and its solution defined in Section \ref{sec:setup}. Then
+\begin{equation} \label{eq:pre_grad_two_bound}
+    \langle \nabla \mathcal{R}(\wprod), \bar{u} \rangle = \frac{1}{n} \sum_{i=1}^n \ell'(\langle \wprod, z_i\rangle) \langle z_i, \bar{u} \rangle \leq -M \gamma
+\end{equation}
+%
+where $M > 0$ is the constant 
+\begin{equation} \label{eq:m_constant}
+    -M = \max_{-R^L \leq x \leq R^L} \ell'(x)
+\end{equation}
+%
+To see this, recall that by definition $\langle z_i, \bar{u} \rangle \geq \gamma > 0$. Furthermore, by the Cauchy--Schwarz inequality, $| \langle \wprod, z_i\rangle| \leq \|\wprod\| \leq R^L$ since $\|z_i\| \leq 1$ by our assumptions.
+Since we are maximizing $\ell'$ over a compact interval and $\ell' < 0$, we see that $M$ is the positive attained constant.
+
+\par The following lower bound on the 2-norm of $\nabla\mathcal{R}(\wprod)$ arises from combining Equation \ref{eq:pre_grad_two_bound} with $\|\bar{u}\| = 1$.
+\begin{equation} \label{eq:grad_two_norm_bound}
+    \|\nabla \mathcal{R}(\wprod) \| \geq M \gamma
+\end{equation}
+%
+Equations \ref{eq:partial_w1_frob},~\ref{eq:grad_two_norm_bound} above along with the fact that $\|W_1\|_F \leq R$ yield
+\[
+    \|\wprod \| \leq \frac{\epsilon R}{M \gamma}
+\]
+%
+Since $\epsilon$ was chosen to be arbitrarily small, $\|\wprod\|$ may be arbitrarily small at times $t \geq 1$, and therefore $\mathcal{R}(W(t))$ can be arbitrarily close to $\mathcal{R}(0)$.
+
+\par On the other hand, we know that gradient flow never increases the risk:
+\begin{equation} \label{eq:risk_never_increases}
+   \frac{d \mathcal{R}(W)}{d t} = \left\langle \nabla \mathcal{R}(W), \frac{d W}{d t} \right\rangle = - \|\nabla\mathcal{R}(W)\|^2 \leq 0
+\end{equation}
+%
+In fact, by Assumption \ref{assump:two}, we know that it \emph{strictly decreases} at $t=0$. Therefore, from these two observations, it must hold that for $t \geq 1$:
+\[
+    \mathcal{R}(W(t)) \leq \mathcal{R}(W(1)) < \mathcal{R}(W(0))
+\]
+%
+The strict inequality contradicts our conclusion above.
+\par The second claim of the lemma follows from applying the Fundamental Theorem of Calculus to Equation \ref{eq:risk_never_increases}: 
+\begin{align*}
+    \mathcal{R}(W(t)) - \mathcal{R}(W(0)) = - \int_{0}^{t} \|\nabla\mathcal{R}(W(\tau))\|^2 \, d\tau
+\end{align*}
+%
+By taking $t \rightarrow \infty$ and noting that the risk is nonnegative, the identity above can be simplified to
+\begin{align*}
+    \mathcal{R}(W(0)) & \geq \int_{0}^{\infty} \sum_{k=1}^L \left\|\frac{\partial \mathcal{R}}{\partial W_k}\right\|_F^2 \, d\tau \\ 
+                      & \geq \int_{1}^{\infty} \left\|\frac{\partial \mathcal{R}}{\partial W_1}\right\|_F^2 \, d\tau \\
+                      & \geq \int_{1}^{\infty} \left\|\frac{\partial \mathcal{R}}{\partial W_1}\right\|_F^2 \cdot \boldsymbol{1}\left[\max_{1 \leq k \leq L} \|W_k\|_F \leq R\right] \, d\tau
+\end{align*}
+%
+Since $\|\partialRWOne\|_F \geq \epsilon(R)$ whenever $W \in \mathcal{B}(R)$ (the first claim) and $\mathcal{R}(W(0)) \leq \mathcal{R}(0)$ (Assumption \ref{assump:two}), the time spent in $\mathcal{B}(R)$ is bounded:
+\[
+    \int_{1}^{\infty} \boldsymbol{1}\left[\max_{1 \leq k \leq L} \|W_k\|_F \leq R\right] \, d\tau \leq \frac{\mathcal{R}(0)}{\epsilon(R)^2}
+\]
+%
+Hence, gradient flow can only spend a finite amount of time in $\mathcal{B}(R)$ for any $R > 0$. Therefore, $\max_{1 \leq k \leq L} \|W_k\|_F$ is unbounded in the limit.
+
+
+
+\subsection{Proof of Lemma \ref{lem:layer_align}} \label{sec:layer_align_proof}
+For any time $t \geq 0$ and any $1 \leq k < L$, the following relation for linear networks under gradient flow is shown in \cite{arora2018optimization, du2018algorithmic}:
+\begin{equation} \label{eq:balanced_layers}
+    W_{k+1}^\top(t) W_{k+1}(t) - W_{k+1}^\top(0) W_{k+1}(0) = W_k(t) W_k^\top(t) - W_k(0) W_k^\top(0)
+\end{equation}
+%
+Taking the trace on both sides of Equation \ref{eq:balanced_layers}, we have
+\begin{equation} \label{eq:balanced_frob}
+    \|W_{k+1}(t)\|_F^2 - \|W_{k+1}(0)\|_F^2 = \|W_k(t)\|_F^2 - \|W_k(0)\|_F^2
+\end{equation}
+%
+Let $\sigma_k := \|W_k\|_2$ be the first singular value of $W_k$, with $u_k, v_k$ the first left and right singular vectors, and define
+\[
+    A_{k,k+1} := W_k(0)W_k^\top(0) - W_{k+1}^\top(0)W_{k+1}(0),
+\]
+%
+so that Equation \ref{eq:balanced_layers} reads $W_k W_k^\top = W_{k+1}^\top W_{k+1} + A_{k,k+1}$. 
+
+\par Since $W_L$ is a row vector, $\|W_L\|_F = \|W_L\|_2$, so the first claim must hold for $k = L$.
+For $1 \leq k < L$, 
+\begin{equation} \label{eq:sigma_step}
+\begin{aligned}
+    \sigma_k^2 &\geq v_{k+1}^\top W_k W_k^\top v_{k+1} \\
+               &= v_{k+1}^\top W_{k+1}^\top W_{k+1} v_{k+1} + v_{k+1}^\top A_{k,k+1} v_{k+1} \\
+               &\geq \sigma_{k+1}^2 - \|A_{k,k+1}\|_2
+\end{aligned}
+\end{equation}
+%
+where the second inequality follows from definitions. Summing Equations \ref{eq:sigma_step} and~\ref{eq:balanced_frob} from $k$ to $L-1$ yields that
+\begin{align*}
+    \sigma_k^2 &\geq \sigma_L^2 - \sum_{j=k}^{L-1} \|A_{j,j+1}\|_2 \\
+    \|W_k\|_F^2 &= \|W_L\|_F^2 + \|W_k(0)\|_F^2 - \|W_L(0)\|_F^2
+\end{align*}
+%
+Subtracting the first line from the second shows that:
+\begin{equation} \label{eq:frob_minus_spec}
+    \|W_k\|_F^2 - \|W_k\|_2^2 \leq \|W_k(0)\|_F^2 - \|W_L(0)\|_F^2 + \sum_{j=k}^{L-1} \|A_{j,j+1}\|_2 \leq D
+\end{equation}
+This proves the first claim.
+%
+\par For the second claim, we follow Equation \ref{eq:sigma_step} but with $ u_k^\top W_{k+1}^\top W_{k+1} u_k$ to show a lower bound:
+\begin{align}
+    u_k^\top W_{k+1}^\top W_{k+1} u_k
+    &= u_k^\top W_k W_k^\top u_k - u_k^\top W_k(0) W_k^\top(0) u_k + u_k^\top W_{k+1}^\top(0) W_{k+1}(0) u_k \nonumber \\
+    &\geq  u_k^\top W_k W_k^\top u_k - u_k^\top W_k(0) W_k^\top(0) u_k \nonumber \\
+    &\geq \sigma_k^2 - \|W_k(0)\|_2^2 \label{eq:uWWu_lower}
+\end{align}
+%
+To show the upper bound, we will add a projection matrix onto $v_{k+1}$ scaled by its corresponding singular value.
+\begin{align}
+    u_k^\top W_{k+1}^\top W_{k+1} u_k
+    &= \langle v_{k+1}, u_k \rangle^2 \sigma_{k+1}^2 + u_k^\top \left( W_{k+1}^\top W_{k+1} - \sigma_{k+1}^2 v_{k+1} v_{k+1}^\top \right) u_k \nonumber \\
+    &\leq \langle v_{k+1}, u_k \rangle^2 \sigma_{k+1}^2 + \|W_{k+1}\|_F^2 - \|W_{k+1}\|_2^2 \nonumber \\
+    &\leq \langle v_{k+1}, u_k \rangle^2 \sigma_{k+1}^2 + D \label{eq:uWWu_upper}
+\end{align}
+%
+The first inequality arises from reasoning over the proper inner products and definitions while the second one is simply the first claim shown above.
+%
+Combining the two bounds by reasoning over the ratio $\sigma_k^2 / \sigma_{k+1}^2$ and utilizing Equations \ref{eq:uWWu_lower} and~\ref{eq:uWWu_upper}:
+%
+\begin{align*}
+    \langle v_{k+1}, u_k \rangle^2
+    &\geq \frac{\sigma_k^2}{\sigma_{k+1}^2} - \frac{D + \|W_k(0)\|_2^2}{\sigma_{k+1}^2} \\
+    &\geq 1 - \frac{D + \|W_{k+1}(0)\|_2^2 + \|W_k(0)\|_2^2}{\|W_{k+1}\|_2^2}
+\end{align*}
+since 
+\[
+    \frac{\sigma_k^2}{\sigma_{k+1}^2} \geq 1 - \frac{\|W_{k+1}(0)\|_2^2}{\sigma_{k+1}^2}
+\]
+by following the argument of Equation \ref{eq:uWWu_lower} with respect to $\sigma_k^2 \geq v_{k+1}^\top W_{k}W^\top_{k}v_{k+1}$.
+This shows the second claim. These claims lead us to two important conclusions for any $k$:
+\par
+\begin{itemize}
+    \item Since $\|W_k\|_F^2 - \|W_k\|_2^2 \leq D$, it must hold that $\|W_k\|_2 \rightarrow \infty$ and $W_k / \|W_k\|_F \rightarrow u_k v_k^\top$ (see Corollary \ref{cor:norm_unbounded}).
+    \item Since $\|W_{k+1}\|_2 \rightarrow \infty$, $|\langle v_{k+1}, u_k \rangle| \rightarrow 1$.
+\end{itemize}
+%
+Since $\wprod = (W_L \cdots W_1)^\top$, and $|u_L| = 1$ because $W_L$ is a row vector, the two conclusions above give
+\begin{align*}
+    \left| \left\langle \frac{\wprod}{\prod_{k=1}^L \|W_k\|_F}, v_1 \right\rangle \right|
+    &= \left| \frac{W_L}{\|W_L\|_F} \cdots \frac{W_1}{\|W_1\|_F} \, v_1 \right| \\
+    &\rightarrow \left| \left(u_L v_L^\top \circ u_{L-1} v_{L-1}^\top \circ \cdots \circ u_1 v_1^\top\right) v_1 \right| \\
+    &= \prod_{k=1}^{L-1} \left| \langle v_{k+1}, u_k \rangle \right| \\
+    & \rightarrow 1
+\end{align*}
+
+\subsection{Proof of Theorem \ref{thm:grad_flow_align}} \label{sec:grad_flow_align_proof}
+We prove the first claim by contradiction in a similar style as Lemma \ref{lem:uni_bound_w_grad}. The remaining claims follow from Lemma \ref{lem:layer_align}.
+%
+\par Suppose that for some $\epsilon > 0$, $\mathcal{R}(W(t)) \geq \epsilon$ for all $t$. Then some $z_j$ satisfies $\ell(\langle \wprod, z_j \rangle) \geq \epsilon$. Recalling Assumption \ref{assump:one}, $\langle \wprod, z_j \rangle \leq \ell^{-1}(\epsilon)$ as the loss is strictly decreasing and unbounded.
+On the other hand, since the risk never increases (Equation \ref{eq:risk_never_increases}), Assumption \ref{assump:two} gives $\mathcal{R}(W) \leq \mathcal{R}(0)$, so bounding every term in $\mathcal{R}(W)$ tells us that $\ell(\langle \wprod, z_j \rangle) \leq n\ell(0)$ and thus $\langle \wprod, z_j \rangle \geq \ell^{-1}(n\ell(0))$.
+Hence, as in Equation \ref{eq:m_constant}, we let
+\[
+    -M := \max_{\ell^{-1}(n\ell(0)) \leq x \leq \ell^{-1}(\epsilon)} \ell'(x) < 0
+\]
+%
+Following Equation \ref{eq:pre_grad_two_bound}:
+\begin{align*}
+    \langle \nabla\mathcal{R}(\wprod), \bar{u} \rangle
+    &= \frac{1}{n} \sum_{i=1}^n \ell'(\langle \wprod, z_i \rangle) \langle z_i, \bar{u} \rangle \\
+    &\leq \frac{1}{n} \ell'(\langle \wprod, z_j \rangle) \, \gamma \\
+    &\leq -\frac{M\gamma}{n}
+\end{align*}
+%
+The first inequality follows from recalling that $\ell' < 0$ and $\gamma > 0$.
+This gives the lower bound $\|\nabla\mathcal{R}(\wprod)\| \geq M\gamma / n$ for all $t$.
+
+\par Next, the argument for the third claim of Lemma \ref{lem:layer_align}, applied to layers $2, \dots, L$, shows that if every $\|W_k\|_F \rightarrow \infty$, then
+\begin{equation} \label{eq:normal_conv_tone}
+     \left| \left\langle \frac{(W_L \cdots W_2)^\top}{\|W_L\|_F \cdots \|W_2\|_F}, v_2 \right\rangle \right| \rightarrow 1
+\end{equation}
+%
+Hence there exists some $C > 0$ such that whenever $\min_{1 \leq k \leq L} \|W_k\|_F > C$,
+\[
+    \|W_L \cdots W_2\| \geq \frac{\|W_L\|_F \cdots \|W_2\|_F}{2} > \frac{C^{L-1}}{2}
+\]
+To see this, by Cauchy--Schwarz,
+\begin{align*}
+    \|W_L \cdots W_2 \| \geq  \left|\left\langle (W_L \cdots W_2)^\top, v_2 \right\rangle  \right|
+\end{align*}
+since $\|v_2\| = 1$. If we normalize both sides by $\prod_{k=2}^L \|W_k\|_F$, we find that:
+\[
+    \frac{\|W_L \cdots W_2 \|}{\prod_{k=2}^L \|W_k\|_F} \geq  \left|\left\langle \frac{(W_L \cdots W_2)^\top}{\prod_{k=2}^L \|W_k\|_F}, v_2 \right\rangle  \right|
+\]
+%
+The left-hand side tends to 1 from below.
+%
+\par Finally, by Lemma \ref{lem:uni_bound_w_grad}, gradient flow spends only a finite amount of time in $\mathcal{B}(R)$ for any $R > 0$.
+Since the differences between the squared Frobenius norms of the layers are constant (Equation \ref{eq:balanced_frob}), it also spends only a finite amount of time in $\{W \mid \min_{1 \leq k \leq L} \|W_k\|_F \leq C\}$.
+Repeating the integral bound from Section \ref{sec:uni_bound_w_grad_proof} with Equation \ref{eq:partial_w1_frob}:
+\begin{align*}
+    \mathcal{R}(W(0))
+    &\geq \int_{0}^{\infty} \left\| \frac{\partial \mathcal{R}}{\partial W_1} \right\|_F^2 \, d\tau \\
+    & = \int_{0}^{\infty} \|W_L \cdots W_2\|^2 \, \|\nabla\mathcal{R}(\wprod)\|^2 \, d\tau \\
+    &\geq \int_{0}^{\infty} \|W_L \cdots W_2\|^2 \, \|\nabla\mathcal{R}(\wprod)\|^2 \cdot \boldsymbol{1}\left[\min_{1 \leq k \leq L} \|W_k\|_F > C\right] d\tau \\
+    &\geq \left(\frac{M\gamma}{n}\right)^2 \left(\frac{C^{L-1}}{2}\right)^2 \int_{0}^{\infty} \boldsymbol{1}\left[\min_{1 \leq k \leq L} \|W_k\|_F > C\right] d\tau \\
+    &= \infty
+\end{align*}
+%
+which gives us a contradiction of Assumption \ref{assump:two}. Therefore $\lim_{t \rightarrow \infty} \mathcal{R}(W(t)) = 0$.
+By Corollary \ref{cor:norm_unbounded}, $\|W_k\|_F \rightarrow \infty$ for every $k$, so Lemma \ref{lem:layer_align} yields the second and third claims.
+
+

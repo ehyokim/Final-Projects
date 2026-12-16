@@ -7,7 +7,9 @@
 
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage{amsthm} % provides the proof environment; must load before \newtheorem
 \usepackage{graphicx}
+\usepackage{subcaption} % subfigure environment for (a), (b), ... panels
 \usepackage[colorlinks=true, allcolors=blue]{hyperref}
 
 % Number equations by section: (1.1), (1.2), ...
@@ -18,6 +20,10 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{assumption}{Assumption}
+\newtheorem{corollary}[theorem]{Corollary}
+
+% Usage: \begin{proofsketch} ... \end{proofsketch}  -> "Proof sketch. ... []"
+\newenvironment{proofsketch}{\begin{proof}[Proof sketch]}{\end{proof}}
 
 % Optional: the reference uses MnSymbol for math symbols and bbold for \mathbb
 % \usepackage{MnSymbol}
@@ -27,41 +33,38 @@
 \newcommand{\wprod}{w_{\mathrm{prod}}}
 \newcommand{\lossexp}{\ell_{\mathrm{exp}}}
 \newcommand{\losslog}{\ell_{\mathrm{log}}}
+\newcommand{\partialRWOne}{\partial \mathcal{R} / \partial W_1}
+\DeclareMathOperator*{\argmax}{arg\,max}
 
 
-\title{Gradient Descent Aligns the Layers of Deep Linear Networks}
+\title{A Review of ``Gradient Descent Aligns the Layers of Deep Linear Networks''}
 \author{Edward Kim \\ \small EE 546 Fall 2026 Final Project}
 \date{\today}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-    We detail a form of implicit regularization observed on linear networks called \emph{weight matrix alignment} \cite{ji2018gradient}. Namely, provided certain assumptions, 
-    gradient descent is shown to exhibit the following asymptotic behavior: (1) the risk vanishes as $t \rightarrow \infty$; (2) the right and left singular vectors of weight matrices from consecutive layers align in direction
-    $|\langle v_{i+1}, u_i \rangle| \rightarrow 1$; and (3) the normalized weight matrices converge to their rank-one approximation. Additionally, for the exponential and logistic loss, the linear predictor determined by the product of the linear layers aligns in direction
-    with its unique maximum margin solution. 
+    We detail a form of implicit regularization observed on linear networks called \emph{weight matrix alignment} \cite{ji2018gradient}. Namely, under certain assumptions, 
+    gradient descent is shown to exhibit the following asymptotic behavior: (1) the risk vanishes; (2) the right and left singular vectors of weight matrices from consecutive layers align in direction
+    $|\langle v_{k+1}, u_k \rangle| \rightarrow 1$; and (3) the normalized weight matrices converge to their rank-one approximations. Additionally, for the exponential and logistic losses, the linear predictor determined by the product of the linear layers aligns in direction
+    with the unique maximum margin solution. Simulations on deep linear networks across a range of layer counts provide empirical evidence for the theory.
 \end{abstract}
 \tableofcontents
 
-\section{Introduction}
-% Introductory words and Related work. 
-
+\input{intro.tex}
 \input{setup.tex}
 \input{grad_flow.tex}
+\input{max_margin.tex}
+\input{grad_descent.tex}
+\input{experiment.tex}
+\input{conclusion.tex}
 
-\section{Convergence to Maximum Margin Solution}
-
-\section{The Gradient Descent Case}
-
-\section{Experimental Results}
-
-\section{Conclusion}
-
-\newpage
 \bibliographystyle{plain}  
 \bibliography{bibliography}
 
+\clearpage
 \appendix
-\section{Supplementary Proofs}
+\section{Supplementary Proofs} \label{sec:supp_proofs}
+\input{appendix.tex}
 
 \end{document}

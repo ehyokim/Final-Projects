@@ -1,0 +1,92 @@
+\section{Experimental Results} \label{sec:experiment}
+
+% Note: the folder name "Experiments " ends in a space; keep it.
+\newcommand{\depthsweepdir}{../Experiments /results/depth_sweep_d2_w2_armijo_seed5}
+
+We list the parameters and schemes used to perform the experiments.
+
+\paragraph{Data:} We sample $n = 400$ points in $\mathbb{R}^2$, drawn from two sufficiently separated Gaussians, one per label, on either side of a line passing through the origin, then rescaled so that $\max_i \|x_i\|_2 \leq 1$.
+The data are linearly separable with maximum margin $\gamma \approx 0.2$, attained by 2 support vectors that span $\mathbb{R}^2$ (Assumption~\ref{assump:three}).
+
+\paragraph{Network:} We focus on depths $L \in \{1, 5, 10\}$ with every hidden width set to 2, i.e.\ $d_0 = \cdots = d_{L-1} = 2$ and $d_L = 1$.
+
+\paragraph{Loss:} We utilize the logistic loss $\losslog$.
+
+\paragraph{Initialization:} The entries of each $W_k$ are drawn i.i.d.\ from $\mathcal{N}(0, 1/d_{k-1})$ and redrawn until $\mathcal{R}(W(0)) \leq \mathcal{R}(0)$ and $\nabla\mathcal{R}(W(0)) \neq 0$ (Assumption~\ref{assump:two}).
+
+%\paragraph{Step size:} We use a backtracking line search in place of the rule in Assumption~\ref{assump:five}, which would start at $\eta_0 \approx 10^{-11}$ for $L = 10$.
+%Each step starts from
+%\[
+%    \eta_t = \min\left\{1,\ 2\eta_{t-1},\ 1 \Big/ \max_{1 \leq k \leq L} \|\partial\mathcal{R}/\partial W_k\|_F \right\}
+%\]
+%and halves $\eta_t$ until $\mathcal{R}(W(t+1)) \leq \mathcal{R}(W(t)) - \frac{\eta_t}{2}\|\nabla\mathcal{R}(W(t))\|^2$.
+
+\paragraph{Iterations:} We run $T = 100{,}000$ steps of gradient descent.
+
+\begin{figure}[htbp]
+    \centering
+    % ---- Row 1: L = 1 ----
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{\depthsweepdir/L01/fig1a_margin.pdf}
+        \caption{$L = 1$: trajectory of $\wprod(t)$}
+        \label{fig:depth-L1-margin}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{\depthsweepdir/L01/fig1b_alignment.pdf}
+        \caption{$L = 1$: risk and alignment}
+        \label{fig:depth-L1-align}
+    \end{subfigure}
+
+    \vspace{0.75em}
+    % ---- Row 2: L = 5 ----
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{\depthsweepdir/L05/fig1a_margin.pdf}
+        \caption{$L = 5$: trajectory of $\wprod(t)$}
+        \label{fig:depth-L5-margin}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{\depthsweepdir/L05/fig1b_alignment.pdf}
+        \caption{$L = 5$: risk and alignment}
+        \label{fig:depth-L5-align}
+    \end{subfigure}
+
+    \vspace{0.75em}
+    % ---- Row 3: L = 10 ----
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{\depthsweepdir/L10/fig1a_margin.pdf}
+        \caption{$L = 10$: trajectory of $\wprod(t)$}
+        \label{fig:depth-L10-margin}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{\depthsweepdir/L10/fig1b_alignment.pdf}
+        \caption{$L = 10$: risk and alignment}
+        \label{fig:depth-L10-align}
+    \end{subfigure}
+
+    \caption{Linear networks of depth $L = 1, 5, 10$ (rows) trained with gradient descent
+    on the logistic loss, using $n = 400$ linearly separable points in $\mathbb{R}^2$, with the hidden widths set to $2$.
+    \emph{Left:} trajectory of the linear predictor $\wprod(t)$.
+    \emph{Right:}  risk and the ratio $\|W_k\|_2 / \|W_k\|_F$ for each layer over the first 250 iterations.}
+    \label{fig:depth-sweep}
+\end{figure}
+%
+\subsection{Discussion}
+\par Figure \ref{fig:depth-sweep} shows the results for $L = 1, 5, 10$. 
+%Values quoted below are taken after all $T = 100{,}000$ iterations.
+ In all runs the risk decreases monotonically to zero, as Theorem \ref{thm:grad_descent_align} predicts; no step ever increases it.
+
+\par 
+We remark that for each run, the trajectory of $\wprod$ eventually settles on the maximum margin solution $\bar{u}$. Interestingly, early in training $\wprod$ deviates from the direction of $\bar{u}$, and this deviation appears more pronounced as the network becomes deeper.
+A more principled analysis and further experiments are needed to make this precise.
+
+\par For $L = 5$ and $10$, the ratios $\|W_k\|_2/\|W_k\|_F$ dip briefly in the beginning while the risk drops, then settle close to $1$, consistent with the second claim of Theorem \ref{thm:grad_flow_align} and Corollary \ref{cor:norm_unbounded}.
+%They do not reach $1$ within the experiment, especially for $L = 10$, where the smallest ratio is $0.90$.
+%This matches Lemma \ref{lem:layer_align}, which gives $\|W_k\|_2^2 / \|W_k\|_F^2 \geq 1 - D / \|W_k\|_F^2$: the ratio is forced to $1$ only once $\|W_k\|_F^2 \gg D$.
+%Here $D$ grows with depth ($D = 0$, $4.8$ and $21.3$), while every $\|W_k\|_F$ is still below $2.5$ for $L \geq 5$.
+%The adjacent singular vectors behave similarly, with $\min_k |\langle v_{k+1}, u_k \rangle| = 0.99$ for $L = 5$ and $0.90$ for $L = 10$.

@@ -1,0 +1,67 @@
+\section{Convergence to Maximum Margin Solution} \label{sec:max_margin}
+We now specialize to the losses $\lossexp$ and $\losslog$, for which the predictor $\wprod$ can be shown to converge in direction to the maximum margin solution $\bar{u}$ defined in Section~\ref{sec:setup}.
+The data points $z_i$ satisfying $\langle \bar{u}, z_i \rangle = \gamma$ are called \textbf{support vectors}, and we let $S \subseteq \{1, \ldots, n\}$ denote their indices.
+%
+\begin{assumption} \label{assump:three}
+The support vectors $\{z_i\}_{i \in S}$ span $\mathbb{R}^d$.
+\end{assumption}
+This is an assumption that appears naturally in the literature \cite{soudry2017implicit}.
+%
+\begin{theorem} \label{thm:max_margin}
+Under Assumptions \ref{assump:two} and~\ref{assump:three}, for almost all data and for $\losslog$ and $\lossexp$,
+\begin{equation*}
+    \lim_{t \rightarrow \infty }| \langle \bar{u}, v_1(t) \rangle | = 1
+\end{equation*}
+%
+Therefore, by Theorem \ref{thm:grad_flow_align}, it must hold that:
+\begin{equation*}
+    \lim_{t \rightarrow \infty} \left\|\frac{\wprod(t)}{\prod_{k=1}^L \| W_k(t) \|_F} - \bar{u} \right\|_2 = 0
+\end{equation*}
+\end{theorem}
+%
+In words, for $\lossexp, \losslog$, under reasonable assumptions, the normalized linear predictor converges to the unique maximum margin solution under gradient flow.
+%
+\par The proof of Theorem \ref{thm:max_margin} relies on two technical lemmas. The first follows from Assumption \ref{assump:three} and is the justification of the qualifier ``for almost all data''. It will be stated without proof, although a proof can be found in \cite[Lemma 2.10]{ji2018gradient}.
+%
+\begin{lemma} \label{lem:alpha_pos}
+Under Assumption \ref{assump:three}, if the data are sampled from a density with respect to the Lebesgue measure, then with probability 1,
+\[
+    \alpha := \min_{\substack{\|\xi\|_2 = 1 \\ \xi \perp \bar{u}}} \max_{i \in S} \langle \xi, z_i \rangle > 0
+\]
+\end{lemma}
+%
+Now let $\bar{u}^\perp$ denote the hyperplane defined by $\bar{u}$ and let $\Pi_\perp$ denote the orthogonal projection onto this hyperplane.
+%
+\begin{lemma} \label{lem:perp_grad}
+Under Assumption \ref{assump:three}, for almost all data and for $\ell \in \{\lossexp, \losslog\}$, let $w \in \mathbb{R}^d$ satisfy $\langle w, \bar{u} \rangle \geq 0$ and $\|\Pi_\perp w\|_2 \geq K$, where
+\[
+    K := \begin{cases}
+        (1 + \ln n)/\alpha & \text{for } \lossexp \\
+        2n/(e\alpha) & \text{for } \losslog
+    \end{cases}
+\]
+Then $\langle \Pi_\perp w, \nabla\mathcal{R}(w) \rangle \geq 0$.
+\end{lemma}
+%
+Once again, this technical lemma will be stated without proof (see \cite[Lemma 2.11]{ji2018gradient}).
+The second lemma shows that once the component of some linear predictor $w$ along the hyperplane defined by $\bar{u}$ is sufficiently large, gradient flow will never increase $\|\Pi_\perp w\|$ as 
+\[
+    \frac{d\|\Pi_\perp w\|_2^2}{dt} = 2\left\langle \Pi_\perp w, \Pi_\perp w' \right\rangle = 2\langle \Pi_\perp w, w'\rangle = -2\langle \Pi_\perp w, \nabla\mathcal{R}(w)\rangle \leq 0
+\]
+
+With Lemmas \ref{lem:alpha_pos} and~\ref{lem:perp_grad} in hand, we roughly sketch the proof of Theorem \ref{thm:max_margin} and omit certain technical details.
+Let $\Pi_\perp W_1$ denote the projection of the rows of $W_1$ onto $\bar{u}^\perp$. 
+%
+Then, we can compute that,
+\[
+    \Pi_\perp \wprod = \left(W_L \cdots W_2 (\Pi_\perp W_1)\right)^\top
+\]
+%
+and under gradient flow,
+\begin{equation} \label{eq:thm2.8_eq}
+        \frac{d\|\Pi_\perp W_1\|_F^2}{dt} = -2\left\langle \Pi_\perp \wprod, \nabla\mathcal{R}(\wprod) \right\rangle
+\end{equation}
+
+%
+If $\|\Pi_\perp W_1\|_F$ is large relative to $\|W_1\|_F$, then, since the layers align (Theorem \ref{thm:grad_flow_align}), $\|\Pi_\perp \wprod\|_2$ is large enough to invoke Lemma \ref{lem:perp_grad}. Together with Equation \ref{eq:thm2.8_eq}, this implies that $\|\Pi_\perp W_1\|_F$ does not increase.
+Meanwhile, $\|W_1\|_F \rightarrow \infty$ by Corollary \ref{cor:norm_unbounded}, so $\|\Pi_\perp W_1\|_F / \|W_1\|_F \rightarrow 0$, which yields $|\langle v_1, \bar{u} \rangle| \rightarrow 1$.
